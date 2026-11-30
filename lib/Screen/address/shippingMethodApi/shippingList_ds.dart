@@ -1,0 +1,79 @@
+import 'dart:convert';
+
+import 'package:dio/dio.dart';
+import 'package:treak_and_trail/API/Order/entity/order_list_response.dart';
+import 'package:treak_and_trail/Constraints/rest_constants.dart';
+import 'package:treak_and_trail/Screen/address/shippingMethodApi/shippingList_request.dart';
+import 'package:treak_and_trail/Screen/address/shippingMethodApi/shippingList_response.dart';
+import '../../../base/rest_client.dart';
+
+class ShippingListDs {
+  Stream<List<ShippingListResponse>>shippingListDS() {
+    Map<String,dynamic> params = {
+      "shipping": {
+        "first_name": "John",
+        "last_name": "Doe",
+        "address_1": "969 Market",
+        "address_2": "",
+        "city": "San Francisco",
+        "state": "CA",
+        "postcode": "94103",
+        "country": "AU"
+      },
+      "line_items": [
+        {
+          "product_id": 13172,
+          "quantity": 1
+        }
+      ]
+    };
+    print("params....$params");
+    print("D");
+    List<ShippingListResponse> shippingList=[];
+    return RestClient()
+        .dio()
+        .post(
+      "${RestConstants.appURL}/wp-json/api/flutter_woo/shipping_methods",
+      // "${RestConstants.productList}search=${search}&consumer_key=ck_24e167da8646c2202aed8d017eb1f0d2b1db4781&consumer_secret=cs_270e1ce84426819985b16ff278ba22b26f067913",
+      data:params,
+      options: Options(headers: {
+        "Content-Type": "application/json",
+        // "Authorization": "Bearer ${SharedPreference.localStorage.getString(SharedPrefConstraint.token)}",
+      }),
+    ).asStream()
+        .map((response) {
+       //   final body=jsonDecode(response);
+      try{
+        print("Response....$response");
+
+        if (response.statusCode==200) {
+          print(response.data);
+          for(var item in response.data){
+            shippingList.add(ShippingListResponse.fromJson(item));
+
+          }
+
+           //shippingList.add(ShippingListResponse.fromJson(response.data));
+           print("shippingList...$shippingList");
+
+          print("DecodeData--->${shippingList.length}");
+          return shippingList;
+          //  return [];
+        }
+        else {
+          return [];
+        }
+      }catch(e){
+        print("Erorrr---------->$e");
+        return [];
+      }
+    });
+
+
+
+  }
+
+    }
+
+
+

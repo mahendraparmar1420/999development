@@ -1,0 +1,70 @@
+{
+  "project_info": {
+    "project_number": "233354630781",
+    "project_id": "automotive-d3dcb",
+    "storage_bucket": "automotive-d3dcb.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:233354630781:android:9fd8c19522fb952cc44314",
+        "android_client_info": {
+          "package_name": "com.auto.automotive"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "233354630781-2fqfj9lm58qug889qt6d478dmueqcoj7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.auto.automotive",
+            "certificate_hash": "39cefd27050901e179b9ebc31e38ada513f7c976"
+          }
+        },
+        {
+          "client_id": "233354630781-bbe3mkbe8cms65ktqj6hr27t2dlf84jq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.auto.automotive",
+            "certificate_hash": "eefacc7612a15166cad2f17bc2d9ae9f0cfa1c41"
+          }
+        },
+        {
+          "client_id": "233354630781-ughfe4svsat99hojvg9fglib2mohmnne.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.auto.automotive",
+            "certificate_hash": "2fa6d526c9a94b905a1c79166b40c0eae8fdd1c4"
+          }
+        },
+        {
+          "client_id": "233354630781-f3ms452q2341cpgchgl4noodhh5dfs2n.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCo5VoWIR0-oP1wEyUZ8yrg7jE0hW-kx8M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "233354630781-f3ms452q2341cpgchgl4noodhh5dfs2n.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "233354630781-lbdd7r8ri7pc99lul1f073irbr2a70oc.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.auto.automotive"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
